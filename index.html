@@ -336,7 +336,7 @@ function list(){
  (!home&&!r.length&&!f.length?'<div class="emp">'+(cat==="fav"&&!query?'<b>還沒有收藏</b>點品牌旁的 ♡，想逛的攤位就會留在這裡。':(/^\d{1,3}$/.test(norm(query).replace(/(號|号|攤|摊)$/,""))?'<b>這次沒有 '+esc(norm(query).replace(/\D/g,""))+' 號攤位</b>攤位號碼是 1–22、31–68、71–100。也可以按「返回」，從圖案找。':'<b>找不到「'+esc(query)+'」</b>可以只打品牌名的一兩個字，或打攤位號碼。也可以按「返回」，從圖案找。'))+'</div>':'');
  markLast();ctl();dirty=1}
 function snB(){return CONFIG.粉專.map(function(f){return'<a class="sn" href="'+f[1]+'" target="_blank" rel="noopener"><i class="'+f[0]+'">'+({FB:"f",IG:"◎",Threads:"@"}[f[0]])+'</i>'+f[0]+'</a>'}).join("")}
-function foot(){$("foot").innerHTML=(CONFIG.粉專.length?'<div class="fo"><b>👍 追蹤我們，下次市集不漏接</b><div class="sb">'+snB()+'</div></div>':"")+(CONFIG.攤主報名.length?'<div class="nx"><b>🎪 想來擺攤嗎？</b>'+CONFIG.攤主報名.map(function(f){return f[0]}).join("、")+'市集攤主報名中<div class="nb">'+CONFIG.攤主報名.map(function(f){return'<a href="'+f[1]+'" target="_blank" rel="noopener">'+f[0]+'報名 →</a>'}).join("")+'</div></div>':'')+'<b>盛典宇宙 2026 聖誕篇</b><br>12/25（五）–12/27（日）<br><span style="color:var(--wine);font-weight:700;font-size:15px">每天 下午 2 點–晚上 8 點</span><br>LaLaport Taichung 南北館兩側・台中市東區進德路600號<br><a href="'+CONFIG.導航+'" target="_blank" rel="noopener">開啟 Google 地圖導航</a><br>樂業二路請勿直接穿越，過馬路請走路口斑馬線。<br><button class="bt" id="sw" style="margin-top:12px">換一個小人</button><div style="margin-top:14px;font-size:12px;color:var(--mute)">地圖版本 12/19-A</div>'}
+function foot(){$("foot").innerHTML=(CONFIG.粉專.length?'<div class="fo"><b>👍 追蹤我們，下次市集不漏接</b><div class="sb">'+snB()+'</div></div>':"")+(CONFIG.攤主報名.length?'<div class="nx"><b>🎪 想來擺攤嗎？</b>'+CONFIG.攤主報名.map(function(f){return f[0]}).join("、")+'市集攤主報名中<div class="nb">'+CONFIG.攤主報名.map(function(f){return'<a href="'+f[1]+'" target="_blank" rel="noopener">'+f[0]+'報名 →</a>'}).join("")+'</div></div>':'')+'<b>盛典宇宙 2026 聖誕篇</b><br>12/25（五）–12/27（日）<br><span style="color:var(--wine);font-weight:700;font-size:15px">每天 下午 2 點–晚上 8 點</span><br>LaLaport Taichung 南北館兩側・台中市東區進德路600號<br><a href="'+CONFIG.導航+'" target="_blank" rel="noopener">開啟 Google 地圖導航</a><br>樂業二路請勿直接穿越，過馬路請走路口斑馬線。<br><button class="bt" id="sw" style="margin-top:12px">換一個小人</button><div style="margin-top:14px;font-size:12px;color:var(--mute)">地圖版本 12/23-A</div>'}
 
 /* ---- 底部面板 ---- */
 var sh=$("sheet"),sst="half",SH=0,wide=false,Wd=0,Ht=0,V={l:0,t:0,r:0,b:0},topH=0,topF=0;
@@ -418,8 +418,8 @@ function walkTo(t,cb){
   if(t.p)a=a.concat(POC[t.p]);else a.push([t.x,ys(t.side)])}
  a.push([t.x,t.y]);var seg=[],len=0;for(var i=1;i<a.length;i++){var l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);if(l>1){seg.push([a[i-1],a[i],l,len]);len+=l}}
  var end=function(){me.x=t.x;me.y=t.y;me.side=t.side;me.p=t.p||"";me.w=0;wk=null;cb&&cb()};
- if(RM||len<3){end();return}
- wk={seg:seg,len:len,t:0,T:Math.max(.6,Math.min(2.2,len/800)),end:end}}
+ if(len<3){end();return}
+ wk={seg:seg,len:len,t:0,T:RM?Math.max(.5,Math.min(1.2,len/1400)):Math.max(.6,Math.min(2.2,len/800)),end:end}}
 function stepWalk(dt){
  wk.t+=dt;var u=Math.min(1,wk.t/wk.T),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,d=e*wk.len,s=wk.seg[0];wk.seg.forEach(function(q){if(d>=q[3])s=q});
  var k=Math.min(1,(d-s[3])/s[2]),nx=s[0][0]+(s[1][0]-s[0][0])*k;if(Math.abs(nx-me.x)>.3)me.dir=nx>me.x?1:-1;me.x=nx;me.y=s[0][1]+(s[1][1]-s[0][1])*k;me.w+=dt;
